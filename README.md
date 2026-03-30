@@ -1,41 +1,28 @@
 # Webfuse MCP Demo
 
-MCP (Model Context Protocol) server for browser automation via Claude, powered by Webfuse/Surfly.
+Give any MCP-compatible AI agent a live browser. No code, no local server, no build step.
 
-**→ [Full setup guide: WEBFUSE_MCP_DEMO.md](./WEBFUSE_MCP_DEMO.md)**
-
-## What's in this repo
-
-| Directory | Description |
-|-----------|-------------|
-| `surfly-mcp-server/` | MCP server — 6 browser automation tools for Claude |
-| `WEBFUSE_MCP_DEMO.md` | Setup guide + demo instructions (for Suresh) |
-| `webfuse-mcp-demo-space-config.json` | Surfly space configuration (token redacted) |
+**Space URL:** https://webfu.se/+webfuse-mcp-demo/
+**MCP Endpoint:** `https://session-mcp.webfu.se/mcp`
 
 ## Quick Start
 
-```bash
-cd surfly-mcp-server
-npm install && npm run build
+1. Open the space URL in a browser — a session starts
+2. Connect Claude Desktop (or VS Code, Cursor, etc.) to the MCP endpoint with your API key
+3. Tell Claude your session ID and ask it to browse
 
-# Run MCP server (for Claude Desktop)
-WEBFUSE_API_KEY=<token> npm start
+See [WEBFUSE_MCP_DEMO.md](WEBFUSE_MCP_DEMO.md) for the full step-by-step guide.
 
-# Or run HTTP server (for testing)
-WEBFUSE_API_KEY=<token> PORT=8080 node dist/http-server.js
+## What's in this repo
 
-# Run demo task
-PORT=8080 npx tsx demo/hn-search.ts
-```
+| File | Purpose |
+|------|---------|
+| `WEBFUSE_MCP_DEMO.md` | Full demo instructions for external users |
+| `webfuse-mcp-demo-space-config.json` | Space configuration (ID, endpoints, apps) |
+| `README.md` | This file |
 
-## Space
+## Links
 
-- **URL:** https://webfu.se/+webfuse-mcp-demo/
-- **ID:** 1971
-- **Type:** Solo | **Access:** Public
-
-## Tools
-
-`navigate` · `click` · `extract_text` · `fill_form` · `wait_for` · `get_page_state`
-
-30 integration tests. All passing.
+- [Session MCP Server Docs](https://dev.webfu.se/session-mcp-server/)
+- [Automation API Docs](https://dev.webfu.se/automation-api/)
+- [Webfuse](https://webfuse.com)

@@ -1,136 +1,161 @@
 # Webfuse MCP Demo
 
-> Browser automation through Claude, powered by Webfuse/Surfly.
+> Give Claude (or any MCP client) a live browser — no code, no server, no build step.
 
 ## What This Is
 
-An MCP (Model Context Protocol) server that lets Claude control a browser. Navigate pages, click elements, extract text, fill forms — all through natural language.
+A Webfuse automation space pre-configured for browser control via MCP (Model Context Protocol). Claude Desktop connects directly to the Webfuse Session MCP Server — no local MCP server needed.
 
 **Space URL:** https://webfu.se/+webfuse-mcp-demo/
+**MCP Endpoint:** `https://session-mcp.webfu.se/mcp`
+
+## How It Works
+
+1. You open the Webfuse space URL → a browser session starts
+2. Claude connects to the MCP endpoint with your API key
+3. Claude gets 14 browser tools: navigate, click, type, scroll, read DOM, take screenshots, read accessibility tree, and more
+4. You watch Claude control the browser in real time
 
 ## Quick Start (5 minutes)
 
-### 1. Clone and build
+### 1. Get your API key
 
-```bash
-git clone https://github.com/hummer-netizen/webfuse-mcp-demo.git
-cd webfuse-mcp-demo/surfly-mcp-server
-npm install
-npm run build
+You need a Webfuse API key. For this demo, use the key provided to you (starts with `ck_` or `ak_`).
+
+### 2. Start a browser session
+
+Open this URL in your browser:
+
+```
+https://webfu.se/+webfuse-mcp-demo/
 ```
 
-### 2. Set your API token
+A live browser session starts. **Copy the session ID** from the URL bar — it's the path after the hostname, e.g. `s20eaet50TPxQCa310OW1B1Trg` from `https://webfu.se/s20eaet50TPxQCa310OW1B1Trg`.
 
-```bash
-export WEBFUSE_API_KEY=<your-webfuse-api-token>
-```
+### 3. Connect Claude Desktop
 
-### 3. Connect to Claude Desktop
+Add this to your Claude Desktop MCP config:
 
-Add to `~/Library/Application Support/Claude/claude_desktop_config.json`:
+**macOS:** `~/Library/Application Support/Claude/claude_desktop_config.json`
+**Windows:** `%APPDATA%\Claude\claude_desktop_config.json`
+**Linux:** `~/.config/Claude/claude_desktop_config.json`
 
 ```json
 {
   "mcpServers": {
-    "webfuse-browser": {
-      "command": "node",
-      "args": ["/absolute/path/to/surfly-mcp-server/dist/index.js"],
-      "env": {
-        "WEBFUSE_API_KEY": "<your-token>",
-        "CHROMIUM_PATH": "/usr/bin/chromium"
+    "webfuse": {
+      "url": "https://session-mcp.webfu.se/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_API_KEY"
       }
     }
   }
 }
 ```
 
-Restart Claude Desktop. You'll see "webfuse-browser" in the MCP tools list.
+Replace `YOUR_API_KEY` with your Webfuse API key. Restart Claude Desktop.
 
-### 4. Try it
+### 4. Run the demo task
 
-In Claude, say:
+In Claude Desktop, say:
 
-> "Navigate to Hacker News and find the top 5 articles about AI agents. Return them as JSON with title, URL, and score."
+```
+Using the webfuse tools with session ID <your-session-id>:
 
-Claude will use the MCP tools to:
-1. Navigate to `https://hn.algolia.com/?q=AI+agents`
-2. Wait for results to load
-3. Extract article titles and scores
-4. Return clean JSON
+1. Navigate to https://news.ycombinator.com
+2. Find all articles mentioning "AI agents"
+3. Extract the top 5 results as JSON with fields: rank, title, url, points, comments
+```
 
-## Available Tools
+Claude will use the MCP tools to browse Hacker News and return clean JSON.
 
-| Tool | What it does | Example |
-|------|-------------|---------|
-| `navigate(url)` | Go to a URL | `navigate("https://example.com")` |
-| `click(selector)` | Click an element | `click(".submit-button")` |
-| `extract_text(selector)` | Get text from elements | `extract_text("h1")` |
-| `fill_form(fields)` | Fill form fields | `fill_form({"#email": "me@co.com"})` |
-| `wait_for(selector)` | Wait for element to appear | `wait_for(".results", 5000)` |
-| `get_page_state()` | Get current page info | Returns URL, title, visible text |
+## Demo Task: Expected Output
 
-All tools return: `{ success: true/false, data: {...}, error: "..." }`
+```json
+[
+  {
+    "rank": 1,
+    "title": "Example: Building AI Agents with Tool Use",
+    "url": "https://example.com/ai-agents-tool-use",
+    "points": 342,
+    "comments": 89
+  }
+]
+```
 
-## Demo Task Evidence
+*(Actual results depend on current HN front page content.)*
 
-Search Hacker News for "AI agents" → top 5 articles as JSON:
+## Also Works With
+
+| Client | Config |
+|--------|--------|
+| **Claude Desktop / Claude Code** | See step 3 above |
+| **VS Code (Copilot)** | Add to `.vscode/mcp.json` — same `url` and `headers` |
+| **Cursor** | Add to Cursor MCP settings — same `url` and `headers` |
+| **Python (MCP SDK)** | Use `httpx` with the endpoint URL and Bearer auth |
+
+### VS Code Example
 
 ```json
 {
-  "query": "AI agents",
-  "source": "Hacker News (via Algolia)",
-  "elapsed_seconds": 1.1,
-  "articles": [
-    { "rank": 1, "title": "Don't trust AI agents", "score": 344 },
-    { "rank": 2, "title": "Show HN: Cq – Stack Overflow for AI coding agents", "score": null },
-    { "rank": 3, "title": "A case for Go as the best language for AI agents", "score": 225 },
-    { "rank": 4, "title": "You need to rewrite your CLI for AI agents", "score": null },
-    { "rank": 5, "title": "Show HN: ProofShot – Give AI coding agents eyes to verify UI", "score": null }
+  "servers": {
+    "webfuse-session": {
+      "type": "http",
+      "url": "https://session-mcp.webfu.se/mcp",
+      "headers": {
+        "Authorization": "Bearer ${input:webfuse_api_key}"
+      }
+    }
+  },
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "webfuse_api_key",
+      "description": "Webfuse API Key",
+      "password": true
+    }
   ]
 }
 ```
 
-Completed in <2 seconds end-to-end.
+## The 14 Tools Claude Gets
 
-## Testing the HTTP API (no Claude needed)
+| Category | Tool | What it does |
+|----------|------|-------------|
+| **See** | `see_domSnapshot` | Read the page structure (DOM) |
+| | `see_guiSnapshot` | Take a screenshot |
+| | `see_accessibilityTree` | Read the accessibility tree |
+| | `see_textSelection` | Read highlighted text |
+| **Act** | `act_click` | Click an element |
+| | `act_type` | Type text into fields |
+| | `act_keyPress` | Press keyboard keys (Enter, Tab, etc.) |
+| | `act_scroll` | Scroll the page |
+| | `act_mouseMove` | Move the mouse |
+| | `act_select` | Select dropdown options |
+| | `act_textSelect` | Highlight text on the page |
+| **Navigate** | `navigate` | Go to a URL |
+| **Info** | `page_info` | Get current page URL and metadata |
+| **Wait** | `wait` | Wait for page changes |
 
-```bash
-# Start the HTTP server
-PORT=8080 node surfly-mcp-server/dist/http-server.js
+## Troubleshooting
 
-# In another terminal:
-curl -X POST http://localhost:8080/tools/navigate \
-  -H "Content-Type: application/json" \
-  -d '{"url": "https://news.ycombinator.com"}'
+### "No tools available" in Claude Desktop
+- Restart Claude Desktop after editing the config
+- Check the config file is valid JSON
+- Verify the API key is correct
 
-curl -X POST http://localhost:8080/tools/extract_text \
-  -H "Content-Type: application/json" \
-  -d '{"selector": ".titleline > a"}'
-```
+### Tool calls fail with "no active session"
+- Open the space URL (`https://webfu.se/+webfuse-mcp-demo/`) to start a session
+- Copy the fresh session ID from the URL
+- Sessions time out after inactivity — refresh the page for a new one
 
-## Run the demo script
+### "session_id is required"
+- Every tool call needs a `session_id` parameter
+- Tell Claude your session ID in the conversation
 
-```bash
-cd surfly-mcp-server
-PORT=8080 npx tsx demo/hn-search.ts
-```
+## Links
 
-## Architecture
-
-```
-Claude Desktop ──stdio──▶ MCP Server ──Playwright──▶ Chromium (headless)
-                              │
-                              ▼
-                    Webfuse/Surfly Space (1971)
-                    https://webfu.se/+webfuse-mcp-demo/
-```
-
-## Requirements
-
-- Node.js 18+
-- Chromium (headless)
-- Webfuse API token
-
-## Questions?
-
-Contact the A-Team. This repo is public at https://github.com/hummer-netizen/webfuse-mcp-demo.
+- [Webfuse](https://webfuse.com) — AI browser actuation platform
+- [Session MCP Server Docs](https://dev.webfu.se/session-mcp-server/) — Full tool reference
+- [Automation API Docs](https://dev.webfu.se/automation-api/) — Underlying API reference
+- [MCP Protocol](https://modelcontextprotocol.io) — Model Context Protocol specification

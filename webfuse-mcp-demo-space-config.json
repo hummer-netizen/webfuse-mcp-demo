@@ -5,20 +5,24 @@
     "slug": "webfuse-mcp-demo",
     "url": "https://webfu.se/+webfuse-mcp-demo/",
     "type": "solo",
-    "visibility": "company",
     "access_control": "public",
     "identification": "anonymous",
     "is_paused": false,
     "host_rights": "everyone"
   },
-  "api": {
-    "base_url": "https://webfu.se/api",
-    "token_env_var": "WEBFUSE_API_KEY",
-    "note": "Token stored in environment variable, not in this file. Use WEBFUSE_API_KEY from .env"
+  "mcp": {
+    "endpoint": "https://session-mcp.webfu.se/mcp",
+    "auth_header": "Authorization: Bearer <WEBFUSE_API_KEY>",
+    "auth_note": "Use the company key (ck_*) or a space automation key (ak_*) as the Bearer token. Token stored in environment variable, not in this file."
   },
-  "endpoints": {
-    "space_detail": "https://webfu.se/api/spaces/1971/",
-    "space_sessions": "https://webfu.se/api/spaces/1971/sessions/",
-    "create_session": "POST https://webfu.se/api/spaces/1971/sessions/"
+  "apps": {
+    "automation": {
+      "installed": true,
+      "note": "The Automation app must be installed on the space for MCP tools to work. Installed via API on 2026-03-30."
+    }
+  },
+  "session": {
+    "create": "Visit the space URL to start a session. The session ID appears in the URL path.",
+    "example_url": "https://webfu.se/<session_id>"
   }
 }
