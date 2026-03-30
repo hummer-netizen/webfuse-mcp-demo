@@ -1,41 +1,41 @@
 # Webfuse MCP Demo
 
-Demo MCP server showing Webfuse/Surfly co-browsing integration, built for Suresh (Talkdesk).
+MCP (Model Context Protocol) server for browser automation via Claude, powered by Webfuse/Surfly.
 
-## Space Configuration
+**→ [Full setup guide: WEBFUSE_MCP_DEMO.md](./WEBFUSE_MCP_DEMO.md)**
 
-- **Space ID:** 1971
-- **Space URL:** https://webfu.se/+webfuse-mcp-demo/
-- **Type:** Solo (single-user browsing sessions)
-- **Access:** Public (no auth required to visit)
-- **API Base:** https://webfu.se/api
+## What's in this repo
 
-## Setup
+| Directory | Description |
+|-----------|-------------|
+| `surfly-mcp-server/` | MCP server — 6 browser automation tools for Claude |
+| `WEBFUSE_MCP_DEMO.md` | Setup guide + demo instructions (for Suresh) |
+| `webfuse-mcp-demo-space-config.json` | Surfly space configuration (token redacted) |
+
+## Quick Start
 
 ```bash
-# Set environment variable
-export WEBFUSE_API_KEY=<your-token>
+cd surfly-mcp-server
+npm install && npm run build
 
-# Install dependencies
-npm install
+# Run MCP server (for Claude Desktop)
+WEBFUSE_API_KEY=<token> npm start
 
-# Run the MCP server
-npm start
+# Or run HTTP server (for testing)
+WEBFUSE_API_KEY=<token> PORT=8080 node dist/http-server.js
+
+# Run demo task
+PORT=8080 npx tsx demo/hn-search.ts
 ```
 
-## API Token
+## Space
 
-The API token is stored as `WEBFUSE_API_KEY` environment variable. Do not commit tokens to this repo.
+- **URL:** https://webfu.se/+webfuse-mcp-demo/
+- **ID:** 1971
+- **Type:** Solo | **Access:** Public
 
-On the dev machine, the token is in `~/.env.dev`.
+## Tools
 
-## Project Structure
+`navigate` · `click` · `extract_text` · `fill_form` · `wait_for` · `get_page_state`
 
-```
-webfuse-mcp-demo-space-config.json  # Space configuration (token redacted)
-README.md                            # This file
-```
-
-## Part of
-
-Webfuse MCP Demo for Suresh (Talkdesk) — Issue 1 of 3 from ateam-tasks.
+30 integration tests. All passing.
