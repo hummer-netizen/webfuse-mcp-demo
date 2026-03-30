@@ -1,0 +1,24 @@
+{
+  "space": {
+    "id": 1971,
+    "name": "Webfuse MCP Demo",
+    "slug": "webfuse-mcp-demo",
+    "url": "https://webfu.se/+webfuse-mcp-demo/",
+    "type": "solo",
+    "visibility": "company",
+    "access_control": "public",
+    "identification": "anonymous",
+    "is_paused": false,
+    "host_rights": "everyone"
+  },
+  "api": {
+    "base_url": "https://webfu.se/api",
+    "token_env_var": "WEBFUSE_API_KEY",
+    "note": "Token stored in environment variable, not in this file. Use WEBFUSE_API_KEY from .env"
+  },
+  "endpoints": {
+    "space_detail": "https://webfu.se/api/spaces/1971/",
+    "space_sessions": "https://webfu.se/api/spaces/1971/sessions/",
+    "create_session": "POST https://webfu.se/api/spaces/1971/sessions/"
+  }
+}
