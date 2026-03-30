@@ -20,7 +20,9 @@ A Webfuse automation space pre-configured for browser control via MCP (Model Con
 
 ### 1. Get your API key
 
-You need a Webfuse API key. For this demo, use the key provided to you (starts with `ck_` or `ak_`).
+You need a Webfuse **Automation API key** (starts with `ak_`). This key is required for tool execution — a company key (`ck_`) can authenticate the MCP connection and list tools, but cannot execute tool calls.
+
+Get your `ak_*` key from: Webfuse Studio → Space Settings → API Keys → Automation key.
 
 ### 2. Start a browser session
 
